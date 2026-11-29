@@ -26,7 +26,7 @@ export const personalProfile = {
 
 export const contactInfo = {
   email: "anvithaik70939@gmail.com",
-  emailHref: "mailto:anvithaik70939@gmail.com",
+  emailHref: "mailto:ikanvitha@gmail.com",
   linkedinUrl: "https://www.linkedin.com/in/anvithaik",
   linkedinHandle: "linkedin.com/in/anvithaik",
   githubUrl: "https://github.com/anvithaik",

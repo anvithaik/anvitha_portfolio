@@ -1,6 +1,17 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Check, Copy, ExternalLink, Mail, MapPin, Send } from 'lucide-react';
+import emailjs from '@emailjs/browser';
+import {
+  AlertCircle,
+  Check,
+  CheckCircle2,
+  Copy,
+  ExternalLink,
+  Loader2,
+  Mail,
+  MapPin,
+  Send,
+} from 'lucide-react';
 import { GitHubIcon, LinkedInIcon } from './BrandIcons';
 import { contactInfo, personalProfile } from '../data/portfolioData';
 import { Reveal, SectionHeader } from './MotionPrimitives';
@@ -10,7 +21,8 @@ const CURRENT_YEAR = new Date().getFullYear();
 export default function ContactAndFooter({ onPlaceholderAction }) {
   const [formState, setFormState] = useState({ name: '', email: '', message: '' });
   const [copied, setCopied] = useState(false);
-  const [submittedNote, setSubmittedNote] = useState('');
+  const [isSending, setIsSending] = useState(false);
+  const [statusMessage, setStatusMessage] = useState(null);
 
   const handleCopyEmail = async () => {
     try {
@@ -22,17 +34,62 @@ export default function ContactAndFooter({ onPlaceholderAction }) {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const subject = encodeURIComponent(
-      `Portfolio Inquiry from ${formState.name || 'Recruiter / Visitor'}`
-    );
-    const body = encodeURIComponent(
-      `Name: ${formState.name}\nEmail: ${formState.email}\n\nMessage:\n${formState.message}`
-    );
-    window.location.href = `${contactInfo.emailHref}?subject=${subject}&body=${body}`;
-    setSubmittedNote('Your email client has been opened with your message addressed to Anvitha I K.');
-    setFormState({ name: '', email: '', message: '' });
+    if (isSending) return;
+
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID?.trim();
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID?.trim();
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY?.trim();
+
+    if (!serviceId || !templateId || !publicKey) {
+      setStatusMessage({
+        type: 'error',
+        text: 'Email service keys are missing. Please populate VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID, and VITE_EMAILJS_PUBLIC_KEY in .env and restart Vite.',
+      });
+      return;
+    }
+
+    const senderName = formState.name.trim();
+    const senderEmail = formState.email.trim();
+    const messageBody = formState.message.trim();
+
+    setIsSending(true);
+    setStatusMessage(null);
+
+    try {
+      await emailjs.send(
+        serviceId,
+        templateId,
+        {
+          from_name: senderName,
+          from_email: senderEmail,
+          reply_to: senderEmail,
+          to_name: personalProfile.displayName,
+          to_email: contactInfo.email,
+          name: senderName,
+          email: senderEmail,
+          title: `Portfolio Inquiry from ${senderName}`,
+          message: messageBody,
+        },
+        { publicKey }
+      );
+
+      setStatusMessage({
+        type: 'success',
+        text: 'Your message has been sent directly to Anvitha’s inbox. Thank you for reaching out!',
+      });
+      setFormState({ name: '', email: '', message: '' });
+    } catch (error) {
+      const detail =
+        error?.text || error?.message || 'Unable to send message right now. Please try again or email directly.';
+      setStatusMessage({
+        type: 'error',
+        text: `Failed to send message: ${detail}`,
+      });
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -150,7 +207,7 @@ export default function ContactAndFooter({ onPlaceholderAction }) {
               </div>
             </Reveal>
 
-            {/* Right: Minimal Message Form */}
+            {/* Right: Minimal Message Form powered by EmailJS */}
             <Reveal className="lg:col-span-7 min-w-0" delay={0.14}>
               <form
                 onSubmit={handleSubmit}
@@ -170,12 +227,14 @@ export default function ContactAndFooter({ onPlaceholderAction }) {
                     </label>
                     <input
                       id="contact-name"
+                      name="from_name"
                       type="text"
                       required
+                      disabled={isSending}
                       value={formState.name}
                       onChange={(e) => setFormState({ ...formState, name: e.target.value })}
                       placeholder="Your name"
-                      className="w-full rounded-xl border border-white/10 bg-[#060608] px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#d4af37]/70 transition-colors"
+                      className="w-full rounded-xl border border-white/10 bg-[#060608] px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#d4af37]/70 transition-colors disabled:opacity-60"
                     />
                   </div>
 
@@ -188,12 +247,14 @@ export default function ContactAndFooter({ onPlaceholderAction }) {
                     </label>
                     <input
                       id="contact-email"
+                      name="from_email"
                       type="email"
                       required
+                      disabled={isSending}
                       value={formState.email}
                       onChange={(e) => setFormState({ ...formState, email: e.target.value })}
                       placeholder="you@company.com"
-                      className="w-full rounded-xl border border-white/10 bg-[#060608] px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#d4af37]/70 transition-colors"
+                      className="w-full rounded-xl border border-white/10 bg-[#060608] px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#d4af37]/70 transition-colors disabled:opacity-60"
                     />
                   </div>
                 </div>
@@ -207,30 +268,54 @@ export default function ContactAndFooter({ onPlaceholderAction }) {
                   </label>
                   <textarea
                     id="contact-message"
+                    name="message"
                     rows={5}
                     required
+                    disabled={isSending}
                     value={formState.message}
                     onChange={(e) => setFormState({ ...formState, message: e.target.value })}
                     placeholder="Share an internship, project collaboration, or software opportunity..."
-                    className="w-full rounded-xl border border-white/10 bg-[#060608] px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#d4af37]/70 transition-colors resize-y"
+                    className="w-full rounded-xl border border-white/10 bg-[#060608] px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#d4af37]/70 transition-colors resize-y disabled:opacity-60"
                   />
                 </div>
 
-                {submittedNote && (
-                  <p className="text-xs font-mono text-[#e2c07d] bg-[#d4af37]/10 border border-[#d4af37]/25 rounded-xl px-4 py-2.5">
-                    {submittedNote}
-                  </p>
+                {statusMessage && (
+                  <div
+                    role="status"
+                    className={`flex items-start gap-2.5 text-xs font-mono rounded-xl px-4 py-3 border ${
+                      statusMessage.type === 'success'
+                        ? 'text-emerald-300 bg-emerald-500/10 border-emerald-500/25'
+                        : 'text-rose-300 bg-rose-500/10 border-rose-500/25'
+                    }`}
+                  >
+                    {statusMessage.type === 'success' ? (
+                      <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
+                    ) : (
+                      <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                    )}
+                    <span>{statusMessage.text}</span>
+                  </div>
                 )}
 
                 <motion.button
                   type="submit"
-                  whileHover={{ y: -2, scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
+                  disabled={isSending}
+                  whileHover={isSending ? undefined : { y: -2, scale: 1.02 }}
+                  whileTap={isSending ? undefined : { scale: 0.98 }}
                   transition={{ type: 'spring', stiffness: 360, damping: 24 }}
-                  className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#d4af37] to-[#e6c767] text-[#08080a] font-semibold text-sm tracking-wide hover:shadow-[0_12px_36px_-10px_rgba(212,175,55,0.55)] transition-shadow cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#d4af37] to-[#e6c767] text-[#08080a] font-semibold text-sm tracking-wide hover:shadow-[0_12px_36px_-10px_rgba(212,175,55,0.55)] transition-shadow cursor-pointer disabled:opacity-65 disabled:cursor-not-allowed"
                 >
-                  <Send className="w-4 h-4" />
-                  <span>Send Message</span>
+                  {isSending ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>Sending...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send className="w-4 h-4" />
+                      <span>Send Message</span>
+                    </>
+                  )}
                 </motion.button>
               </form>
             </Reveal>
