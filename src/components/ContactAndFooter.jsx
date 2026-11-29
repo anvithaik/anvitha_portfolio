@@ -50,7 +50,7 @@ export default function ContactAndFooter({ onPlaceholderAction }) {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             {/* Left: Minimal Contact Channels */}
-            <Reveal className="lg:col-span-5 space-y-3.5" delay={0.08}>
+            <Reveal className="lg:col-span-5 min-w-0 space-y-3.5" delay={0.08}>
               {/* Email */}
               <div className="editorial-card rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-3">
                 <a
@@ -151,7 +151,7 @@ export default function ContactAndFooter({ onPlaceholderAction }) {
             </Reveal>
 
             {/* Right: Minimal Message Form */}
-            <Reveal className="lg:col-span-7" delay={0.14}>
+            <Reveal className="lg:col-span-7 min-w-0" delay={0.14}>
               <form
                 onSubmit={handleSubmit}
                 className="editorial-card rounded-3xl p-6 sm:p-8 space-y-5"
@@ -239,7 +239,7 @@ export default function ContactAndFooter({ onPlaceholderAction }) {
       </section>
 
       <footer className="border-t border-white/[0.06] bg-[#040406] py-8">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-500">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left text-xs font-mono text-zinc-500">
           <p>
             © {CURRENT_YEAR} <span className="text-zinc-200">{personalProfile.name}</span> · {personalProfile.location}
           </p>

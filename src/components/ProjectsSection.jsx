@@ -106,7 +106,7 @@ export default function ProjectsSection({ onPlaceholderAction }) {
                 >
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                     {/* Left: Project Screenshots Showcase */}
-                    <div className="lg:col-span-7 space-y-4">
+                    <div className="lg:col-span-7 min-w-0 space-y-4">
                       <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-[#0d0d12] group">
                         {/* Minimal browser frame header */}
                         <div className="px-4 py-2.5 border-b border-white/[0.07] bg-[#0a0a0e] flex items-center justify-between">
@@ -171,7 +171,7 @@ export default function ProjectsSection({ onPlaceholderAction }) {
                     </div>
 
                     {/* Right: Details */}
-                    <div className="lg:col-span-5 space-y-6">
+                    <div className="lg:col-span-5 min-w-0 space-y-6">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#e2c07d]">
                           PROJECT {project.number}

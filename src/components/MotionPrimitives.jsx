@@ -89,7 +89,7 @@ export function TextReveal({ children, className = '', delay = 0 }) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <span className={`block overflow-hidden ${className}`}>
+    <span className={`block overflow-hidden pr-[0.06em] ${className}`}>
       <motion.span
         className="block"
         initial={shouldReduceMotion ? { opacity: 0 } : { y: '105%', opacity: 0 }}
@@ -118,7 +118,7 @@ export function SectionHeader({ eyebrow, title, subtitle, className = '' }) {
         />
         <span>{eyebrow}</span>
       </div>
-      <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold uppercase tracking-tight text-white leading-[1.08]">
+      <h2 className="font-display text-[clamp(1.25rem,4.5vw,2.625rem)] font-bold uppercase tracking-tight text-white leading-[1.12] break-words">
         {title}
       </h2>
       {subtitle && (

@@ -20,7 +20,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#060608] text-zinc-100">
+      <div className="min-h-screen w-full overflow-x-clip bg-[#060608] text-zinc-100">
         <ScrollProgressBar />
         <Navbar />
 

@@ -25,7 +25,7 @@ export default function AboutSection() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
           {/* Left: Profile Photograph with entrance zoom, hover zoom & cursor parallax */}
-          <Reveal className="lg:col-span-5" delay={0.1}>
+          <Reveal className="lg:col-span-5 min-w-0" delay={0.1}>
             <div className="editorial-card rounded-3xl p-3 transition-colors duration-300">
               <div className="relative aspect-[4/4.6] rounded-2xl overflow-hidden bg-[#101014]">
                 <PortraitZoomFrame
@@ -62,7 +62,7 @@ export default function AboutSection() {
           </Reveal>
 
           {/* Right: Biography & Key Pillars */}
-          <div className="lg:col-span-7 space-y-8">
+          <div className="lg:col-span-7 min-w-0 space-y-8">
             <Reveal delay={0.16} className="space-y-5">
               {aboutSection.paragraphs.map((para, idx) => (
                 <p

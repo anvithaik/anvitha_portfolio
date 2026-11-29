@@ -26,7 +26,7 @@ export default function TimelineSection() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
           {/* Left Column: Education */}
-          <div className="lg:col-span-6 space-y-6">
+          <div className="lg:col-span-6 min-w-0 space-y-6">
             <div className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.22em] text-zinc-400">
               <GraduationCap className="w-4 h-4 text-[#d4af37]" />
               <span>Education</span>
@@ -70,7 +70,7 @@ export default function TimelineSection() {
           </div>
 
           {/* Right Column: Internship Experience */}
-          <div className="lg:col-span-6 space-y-6">
+          <div className="lg:col-span-6 min-w-0 space-y-6">
             <div className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.22em] text-zinc-400">
               <Briefcase className="w-4 h-4 text-[#d4af37]" />
               <span>Internship Experience</span>
@@ -127,7 +127,7 @@ export default function TimelineSection() {
                     </div>
 
                     {exp.certificateImage && (
-                      <div className="pt-4 border-t border-white/[0.07] flex items-center justify-between gap-4">
+                      <div className="pt-4 border-t border-white/[0.07] flex flex-wrap items-center justify-between gap-3">
                         <span className="font-mono text-[11px] text-zinc-400">
                           Verified Internship Completion Certificate
                         </span>

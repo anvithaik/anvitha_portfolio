@@ -8,11 +8,12 @@
     color-scheme: dark;
   }
 
-  html {
+  html, body {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
     background-color: #060608;
     color: #f4f4f5;
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4, .font-display {
