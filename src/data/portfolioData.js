@@ -27,11 +27,9 @@ export const personalProfile = {
 export const contactInfo = {
   email: "anvithaik70939@gmail.com",
   emailHref: "mailto:anvithaik70939@gmail.com",
-  linkedinUrl: "https://www.linkedin.com/in/anvitha-i-k-70a55834a/",
-  linkedinHandle: "linkedin.com/in/anvitha-i-k-70a55834a",
-  // EDITABLE PLACEHOLDER: Add your GitHub profile URL when ready.
-  githubUrl: "",
-  githubPlaceholderLabel: "GitHub URL — Add in portfolioData.js",
+  linkedinUrl: "https://www.linkedin.com/in/anvithaik",
+  linkedinHandle: "linkedin.com/in/anvithaik",
+  githubUrl: "https://github.com/anvithaik",
   location: "Kannur, Kerala, India",
 };
 
@@ -171,7 +169,7 @@ export const projectsData = [
         alt: "Student Management System — Login and user registration screen",
       },
     ],
-    githubUrl: "",
+    githubUrl: "https://github.com/anvithaik/student_management_system",
     liveDemoUrl: "",
   },
   {
