@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+@custom-variant fine (@media (hover: hover) and (pointer: fine));
+
+/* ------------------------------------------------------------------
+   Tokens: Monsoon. A Kannur night in the rain, then the red earth.
+   ------------------------------------------------------------------ */
+:root {
+  --bg: #0e1712; /* monsoon night, wet leaves */
+  --surface: #142019;
+  --surface-2: #1b2a21;
+  --text: #efe8da; /* rice-paper cream */
+  --text-soft: #c9c6b6;
+  --muted: #8c9a88;
+  --accent: #e07a52; /* laterite in light: small details on green */
+  --laterite: #a63f25; /* the red earth: surfaces that carry cream text */
+  --laterite-lit: #b5462a;
+  --on-laterite-soft: #f5e3d6;
+  --moss: #6f8f4e;
+  --line: rgba(239, 232, 218, 0.12);
+  --line-strong: rgba(239, 232, 218, 0.24);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--text);
+  --color-ink-soft: var(--text-soft);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-laterite: var(--laterite);
+  --color-laterite-lit: var(--laterite-lit);
+  --color-on-laterite-soft: var(--on-laterite-soft);
+  --color-moss: var(--moss);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-cream: #efe8da;
+  --color-forest: #0e1712;
+
+  --font-display: var(--font-anek), "Anek Malayalam", system-ui, sans-serif;
+  --font-sans: var(--font-anek), "Anek Malayalam", system-ui, sans-serif;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-quart: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* ------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------ */
+html {
+  background: var(--bg);
+  color: var(--text);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+body {
+  background: transparent; /* the rain canvas sits behind the page */
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-variation-settings: "wdth" 100;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--laterite);
+  color: var(--text);
+}
+
+@layer base {
+  :focus-visible {
+    outline: 1px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+}
+
+img {
+  user-select: none;
+}
+
+/* Custom cursor: hide the native one only where the custom one runs */
+html[data-custom-cursor],
+html[data-custom-cursor] a,
+html[data-custom-cursor] button,
+html[data-custom-cursor] [role="button"] {
+  cursor: none;
+}
+html[data-custom-cursor] input,
+html[data-custom-cursor] textarea {
+  cursor: text;
+}
+
+/* The curtain starts closed on a first visit; repeat visits skip it. */
+html[data-preloaded] .curtain-boot {
+  display: none;
+}
+
+/* ------------------------------------------------------------------
+   Type
+   ------------------------------------------------------------------ */
+/* One family for everything: headings are Anek at full weight, and their
+   width is a live variable that kinetic headings animate. */
+.font-display {
+  font-weight: 760;
+  letter-spacing: -0.025em;
+  font-variation-settings: "wdth" var(--wdth, 112);
+  font-kerning: normal;
+}
+
+.numerals {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.caption {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.prose-measure {
+  max-width: 62ch;
+}
+
+/* An underline that fills on hover */
+.link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.6s var(--ease-expo);
+  padding-bottom: 2px;
+}
+.link-draw:hover,
+.link-draw:focus-visible {
+  background-size: 100% 1px;
+}
+.link-static {
+  background-image: linear-gradient(var(--line-strong), var(--line-strong));
+  background-size: 100% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 2px;
+  transition: background-image 0.3s;
+}
+.link-static:hover {
+  background-image: linear-gradient(var(--accent), var(--accent));
+}
+
+/* Kinetic lines: SplitText masks clip each line while its letters rise. */
+.split-line {
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+/* ------------------------------------------------------------------
+   WebGL images: while the shared canvas draws an image, its <img> steps
+   back (it stays for layout, screen readers and the no-WebGL case).
+   ------------------------------------------------------------------ */
+html[data-gl] [data-gl-image] img {
+  opacity: 0;
+}
+html[data-gl] [data-gl-image][data-gl-state="off"] img {
+  opacity: 1;
+}
+
+/* ------------------------------------------------------------------
+   Film grain (static, very low)
+   ------------------------------------------------------------------ */
+.grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* ------------------------------------------------------------------
+   cmdk
+   ------------------------------------------------------------------ */
+[cmdk-item][data-selected="true"] {
+  background: var(--surface-2);
+  color: var(--text);
+}
+[cmdk-group-heading] {
+  padding: 0.75rem 1rem 0.375rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+/* ------------------------------------------------------------------
+   Reduced motion
+   ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .grain,
+  .no-print {
+    display: none !important;
+  }
+}
